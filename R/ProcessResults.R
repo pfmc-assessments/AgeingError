@@ -125,7 +125,7 @@ ProcessResults <- function(Species = "AgeingError",
     append = TRUE
   )
   write(
-    "#   2: Michaelis-Menten [3 parameters]",
+    "#   2: Normalized exponential [3 parameters]",
     ReportFile,
     append = TRUE
   )
@@ -140,12 +140,12 @@ ProcessResults <- function(Species = "AgeingError",
     append = TRUE
   )
   write(
-    "#   2: SD Michaelis-Menten [3 parameters]",
+    "#   2: SD normalized exponential [3 parameters]",
     ReportFile,
     append = TRUE
   )
   write(
-    "#   3: CV Michaelis-Menten [3 parameters]",
+    "#   3: CV normalized exponential [3 parameters]",
     ReportFile,
     append = TRUE
   )

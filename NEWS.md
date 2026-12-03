@@ -1,5 +1,12 @@
 # AgeingError development
 
+# In-process changes
+* Replace "Michaelis-Menten" with a more accurate "normalized exponential" throughout the documentation.
+
+# AgeingError 2.2.0
+* Add `ageing_error_matrix_to_fims()` to convert ageing-error probability matrices to FIMS format, and include FIMS-formatted results for each reader in the output of `plot_output()` and `run()`.
+* Fix `write_data_file()` and `write_files()` to handle missing age readings when writing data and determining the maximum age.
+
 # AgeingError 2.1.1
 * Deprecated two obsolete functions to reduce confusion
   * `RunFn()` replaced by `run()`
