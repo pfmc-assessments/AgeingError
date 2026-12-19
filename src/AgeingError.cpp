@@ -46,13 +46,32 @@ template <class Type>
        Temp = (Par3-Par1)/(1.0-exp(-Par2*(float(gen.MaxAge)-1)));
        Ioff += 3;
       }
+    // Spline bias
+    if (BiasOption == 3)
+     {
+      Type Temp2;
+      // int AgeA;
+      vector<Type>  x(gen.nknots(Ireader));
+      vector<Type> VyI(gen.nknots(Ireader));
+      for (int II = 0; II<gen.nknots(Ireader);II++)
+       { x(II) = float(gen.xvals(Ireader,II)); VyI(II) = BiasPar(Ioff+II); }
+      Ioff += gen.nknots(Ireader);
+      tmbutils::splinefun<Type> spline(x,VyI,3);
+      for (int Age1=0;Age1<=gen.MaxAge;Age1++)
+       {
+        // if (Age1 == 0) AgeA = 1; else AgeA = Age1;
+        Temp2 = float(Age1);
+        // Temp2 = spline(Temp2);
+        TheBias(Ireader,Age1) = 0.5 + spline(Temp2);
+       }
+	 }      
      // Made prediction
      for (int Age1=0;Age1<=gen.MaxAge;Age1++)
       {
        if (BiasOption == 0) TheBias(Ireader,Age1) = float(Age1)+0.5;
        if (BiasOption == 1) TheBias(Ireader,Age1) = Mult*(0.5+Age1);
        if (BiasOption == 2) TheBias(Ireader,Age1) = 0.5+Par1 + Temp*(1.0-exp(-Par2*(float(Age1)-1)));
-       if (BiasOption == 4) TheBias(Ireader,Age1) = float(Age1)+0.5;
+       if (BiasOption == 3) {}; // calculated above
        if (BiasOption == 5) TheBias(Ireader,Age1) = float(Age1)+0.5;
        if (BiasOption < 0) TheBias(Ireader,Age1) = TheBias(-1*BiasOption-1,Age1);            // -1 because arrays start at zero
       }

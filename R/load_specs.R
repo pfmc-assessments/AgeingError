@@ -83,7 +83,7 @@ load_specs <- function(SpecsFile = "data.spc",
     DefaultList$SigOpt <- as.numeric(Specs[IndexA, 3])
 
     # Check for valud bias options
-    if (DefaultList$BiasOpt >= 0 & !DefaultList$BiasOpt %in% c(0, 1, 2)) {
+    if (DefaultList$BiasOpt >= 0 & !DefaultList$BiasOpt %in% c(0, 1, 2, 3)) {
       cli::cli_alert_warning(
         "Error specifying bias option for reader {Ireader}; Bias option {DefaultList$BiasOpt} is not implemented- stopping"
       )
@@ -108,14 +108,15 @@ load_specs <- function(SpecsFile = "data.spc",
   xvals <- matrix(0, nrow = DataSpecs$MaxReader, ncol = 100)
   nknots <- rep(0, DataSpecs$MaxReader)
   for (Ireader in 1:DataSpecs$MaxReader) {
-    if (ModelSpecs[[Ireader]]$SigOpt == 5) {
+    if (ModelSpecs[[Ireader]]$SigOpt == 5 | ModelSpecs[[Ireader]]$BiasOpt == 3) {
       nknots[Ireader] <- as.numeric(Specs[Index + 1, 1])
       for (IDcnt in 1:nknots[Ireader]) {
         xvals[Ireader, IDcnt] <- as.numeric(Specs[Index +
           2, IDcnt])
       }
       Index <- Index + 2
-      cli::cli_alert_info("Spline used to define SD for reader {Ireader}")
+      if (ModelSpecs[[Ireader]]$SigOpt == 5) cli::cli_alert_info("Spline used to define SD for reader {Ireader}")
+      if (ModelSpecs[[Ireader]]$BiasOpt == 3) cli::cli_alert_info("Spline used to define bias for reader {Ireader}")
       cli::cli_alert_info("Selected knots are located at {paste(xvals[Ireader, 1:nknots[Ireader]], collapse = ' ')}")
     }
   }
@@ -176,6 +177,9 @@ load_specs <- function(SpecsFile = "data.spc",
     if (DefaultList$BiasOpt == 2) {
       Nbias <- 3
     }
+    if (DefaultList$BiasOpt == 3) {
+      Nbias <- nknots[Ireader]
+    }    
     if (Nbias > 0) {
       for (Ibias in 1:Nbias) {
         DefaultList$BiasPar <- c(DefaultList$BiasPar, as.numeric(Specs[

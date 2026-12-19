@@ -156,14 +156,14 @@ write_specs_file <- function(
       "'sigopt' not specified; settings all readers to share a constant CV parameter"
     )
   }
-  if (any(sigopt %in% 5:6)) {
+  if (any(sigopt %in% 5:6) | any(biasopt == 3)) {
     if (is.null(knotages)) {
-      cli::cli_abort("'knotages' must be specified when 'sigopt' includes 5 or 6")
+      cli::cli_abort("'knotages' must be specified when 'sigopt' includes 5 or 6 or 'biasopt' includes 3")
     }
     if (!is.list(knotages) || length(knotages) != nreaders) {
       cli::cli_abort("'knotages' must be a list with one element per reader")
     }
-    for (ireader in which(sigopt %in% 5:6)) {
+    for (ireader in which(sigopt %in% 5:6 | biasopt == 3)) {
       if (!is.numeric(knotages[[ireader]]) || length(knotages[[ireader]]) < 2) {
         cli::cli_abort(
           "knotages[[{ireader}]] must be a numeric vector with at least two knot ages for sigopt {sigopt[ireader]}"
@@ -194,6 +194,15 @@ write_specs_file <- function(
         low = c(0.001, -10, 0.001),
         high = c(10, 1, maxage * 2),
         init = c(1, 0.01, maxage),
+        on_off = 1
+      )
+    }
+    # Spline bias
+    if (biasopt[ireader] == 3) {
+      newpars <- data.frame(
+        low = rep(0, length(knotages[[ireader]])),
+        high = rep(maxage + 0.5, length(knotages[[ireader]])),
+        init = knotages[[ireader]],
         on_off = 1
       )
     }
@@ -284,13 +293,13 @@ write_specs_file <- function(
   )
 
   # write knot specifications for spline/linear sigma options
-  if (any(sigopt == 5)) {
+  if (any(sigopt == 5) | any(biasopt == 3)) {
     readr::write_lines(
       c(" ", "# Spline specifications"),
       file = file.path(dir, file_name),
       append = TRUE
     )
-    for (ireader in which(sigopt == 5)) {
+    for (ireader in which(sigopt == 5 | biasopt == 3)) {
       readr::write_lines(
         as.character(length(knotages[[ireader]])),
         file = file.path(dir, file_name),
