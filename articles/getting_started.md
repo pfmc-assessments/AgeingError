@@ -605,7 +605,7 @@ str(BG2022_mod)
 ```
 
     ## List of 12
-    ##  $ par     : Named num [1:31] 0.1554 0.2646 0.527 0.2549 0.0104 ...
+    ##  $ par     : Named num [1:31] 0.166 0.261 0.527 0.252 0.01 ...
     ##   ..- attr(*, "names")= chr [1:31] "SDPar" "SDPar" "SDPar" "SDPar" ...
     ##  $ fn      :function (x)  
     ##  $ gr      :function (x = last.par[lfixed()], ...)  
@@ -613,11 +613,11 @@ str(BG2022_mod)
     ##  $ hessian : logi FALSE
     ##  $ method  : chr "BFGS"
     ##  $ retape  :function (set.defaults = TRUE)  
-    ##  $ env     :<environment: 0x556283681d90> 
+    ##  $ env     :<environment: 0x55f8c9a40f50> 
     ##  $ report  :function (par = last.par)  
     ##  $ simulate:function (par = last.par, complete = FALSE)  
     ##  $ fn_orig :function (x = last.par[lfixed()], ...)  
-    ##  $ fitv    : num 40776
+    ##  $ fitv    : num 40775
 
 We then save the model output using the `ProcessResults` function. We
 want to specify that the effective sample size is estimated

@@ -44,3 +44,6 @@ Other contributors:
 
 - Melissa A. Haltuch ([ORCID](https://orcid.org/0000-0003-2821-1267))
   \[contributor\]
+
+- Kiva L. Oken ([ORCID](https://orcid.org/0000-0002-5627-6837))
+  \[contributor\]
