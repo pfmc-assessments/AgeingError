@@ -311,7 +311,7 @@ plot_output <- function(Data,
   } # end check for whether subplot was requested
 
   ## AIC
-  Nll <- LogLike
+  Nll <- -1 * LogLike
   Df <- Nparameters
   n <- sum(ifelse(Data[, -1] == -999, 0, 1))
   Aic <- 2 * Nll + 2 * Df
