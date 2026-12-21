@@ -32,7 +32,7 @@ plot_output(
 
 \item{Nparameters}{Number of parameters}
 
-\item{LogLike}{Negative log likelihood from fitting the model}
+\item{LogLike}{Log-likelihood from fitting the model}
 
 \item{ReaderNames}{Vector with names of each reader, defaults to
 'Reader1', 'Reader2', etc. if left at the default argument of \code{NULL}.
@@ -63,5 +63,5 @@ with application to species in Australias southern and eastern scalefish
 and shark fishery. Can. J. Fish. Aquat. Sci. 65: 1991-2005.
 }
 \author{
-James T. Thorson, Ian G. Taylor
+James T. Thorson, Ian G. Taylor, Kiva L. Oken
 }
