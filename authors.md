@@ -20,6 +20,9 @@
 - **Melissa A. Haltuch**. Contributor.
   [](https://orcid.org/0000-0003-2821-1267)
 
+- **Kiva L. Oken**. Contributor.
+  [](https://orcid.org/0000-0002-5627-6837)
+
 ## Citation
 
 Source:

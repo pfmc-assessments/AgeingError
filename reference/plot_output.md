@@ -49,7 +49,7 @@ plot_output(
 
 - LogLike:
 
-  Negative log likelihood from fitting the model
+  Log-likelihood from fitting the model
 
 - ReaderNames:
 
@@ -90,4 +90,4 @@ and shark fishery. Can. J. Fish. Aquat. Sci. 65: 1991-2005.
 
 ## Author
 
-James T. Thorson, Ian G. Taylor
+James T. Thorson, Ian G. Taylor, Kiva L. Oken
