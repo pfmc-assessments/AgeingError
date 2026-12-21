@@ -8,7 +8,7 @@
 #' @param Report Results from fitting the model
 #' @param subplot Vector of which plots to create.
 #' @param Nparameters Number of parameters
-#' @param LogLike Negative log likelihood from fitting the model
+#' @param LogLike Log-likelihood from fitting the model
 #' @param ReaderNames Vector with names of each reader, defaults to
 #'   'Reader1', 'Reader2', etc. if left at the default argument of `NULL`.
 #'   If you pass a vector of strings, the vector must be the same length as
@@ -27,7 +27,7 @@
 #' with application to species in Australias southern and eastern scalefish
 #' and shark fishery. Can. J. Fish. Aquat. Sci. 65: 1991-2005.
 #'
-#' @author James T. Thorson, Ian G. Taylor
+#' @author James T. Thorson, Ian G. Taylor, Kiva L. Oken
 #'
 #' @export
 #'

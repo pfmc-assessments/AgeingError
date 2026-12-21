@@ -190,7 +190,7 @@ test_that("Can run ProcessResults()", {
     CalcEff = FALSE,
     verbose = FALSE
   )
-  testthat::expect_equal(Output$ModelSelection$BIC, c(-7033.547, -1564.206, -1462.496), tolerance = 0.1)
+  testthat::expect_equal(Output$ModelSelection$BIC, c(7275.735, 1806.394, 1704.684), tolerance = 0.1)
   testthat::expect_equal(
     Output$ErrorAndBiasArray["CV", "Age 9", "Reader 1"],
     Output$ErrorAndBiasArray["CV", "Age 9", "Reader 2"]
