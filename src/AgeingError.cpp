@@ -83,7 +83,7 @@ template <class Type>
       Ioff += 1;
      }
 
-    // Parameters relate to the SD (Holling Type II)
+    // Parameters relate to the SD (normalized exponential)
     if (SigOption == 2)
      {
       Par1 = SDPar(Ioff);

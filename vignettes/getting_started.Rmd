@@ -226,9 +226,14 @@ The available options for bias are:
 
 * `1` The expected age of an animal of age $a$, $E_a$, is a linear function of its true age, i.e. $E_a =\alpha a$ (constant coefficient of variation).
 
-* `2` The expected age of an animal of age $a$, $E_a$, is a given by: 
+* `2` The expected age of an animal of age $a$, $E_a$, follows a von-Bertalanffy-type normalized exponential curve, like the curve used by sigma options 2 and 3:
 
-$$E_a = E_L + (E_H - E_L)\frac{1-\text{exp}(-\beta(a-1))}{1-\text{exp}(-\beta(a_{max}-1))}$$.
+$$E_a = 0.5 + E_L + (E_H - E_L)\frac{1-\text{exp}(-\beta(a-1))}{1-\text{exp}(-\beta(a_{max}-1))}.$$
+
+The three parameters are specified in the order $E_L$, $\beta$, and $E_H$.
+The expected ages at ages 1 and $a_{max}$ are $0.5 + E_L$ and $0.5 + E_H$,
+respectively. The offset places expected ages at age-bin midpoints. Unlike the
+sigma options, this formula is also evaluated at $a=0$ without substituting age 1.
 
 The C++ code (`AgeingError.cpp`) also has conditional (if) statements for Bias 
 options 4 and 5 but these are identical to option 0 (unbiased) and therefore presumably placeholders for some future options.
@@ -253,26 +258,32 @@ $$
   \end{cases}
  $$ 
 
-*	`2` The parameters relate to the standard deviation (Michaelis-Menten equation). This option has three parameters that need to be specified for each pair of independent readers in the specification (.spc) file. The standard deviation of random age-reading error, $\sigma_a$, is given by:
+*	`2` The standard deviation follows a normalized exponential curve, like bias option 2. This option has three parameters that need to be specified for each pair of independent readers in the specification (.spc) file. The standard deviation of random age-reading error, $\sigma_a$, is given by:
 
 $$ 
   \sigma_a = 
   \begin{cases}
-    \sigma_L + (\sigma_H - \sigma_L)\frac{1}{1-exp(-\delta(a_{max}-1))}   & \text{if  } a=0 \\
+    \sigma_L   & \text{if  } a=0 \\
     \sigma_L + (\sigma_H - \sigma_L)\frac{1-exp(-\delta(a-1))}{1-exp(-\delta(a_{max}-1))} & \text{otherwise} \\
   \end{cases}
 $$ 
 
 
-* `3` The parameters relate to the coefficient of variation (Michaelis-Menten equation). This option has three parameters that need to be specified for each pair of independent readers in the specification (.spc) file. The coefficient of variation of random age-reading error, $CV_a$, is given by: 
+* `3` The coefficient of variation follows the same normalized exponential curve. This option has three parameters that need to be specified for each pair of independent readers in the specification (.spc) file. The coefficient of variation of random age-reading error, $CV_a$, is given by:
 
 $$ 
   CV_a = 
   \begin{cases}
-    CV_L + (CV_H - CV_L)\frac{1}{1-\text{exp}(-\delta(a_{max}-1))}   & \text{if  } a=0 \\
+    CV_L   & \text{if  } a=0 \\
     CV_L + (CV_H - CV_L)\frac{1-\text{exp}(-\delta(a-1))}{1-\text{exp}(-\delta(a_{max}-1))} & \text{otherwise} \\
   \end{cases}
  $$ 
+
+For options 2 and 3, the parameters are specified in the order low-age value,
+rate $\delta$, and high-age value. The low- and high-age values are the SD or
+CV at ages 1 and $a_{max}$, respectively; the high-age value is not generally
+the asymptote. For age 0, the code substitutes age 1. For option 3, the SD is
+the CV multiplied by the substituted age.
 
 *	`4` The estimates of age are exact (use this option for ''known age'' individuals). This option returns a vector of zeroes (or perhaps just a single zero).
 
@@ -713,7 +724,7 @@ assumes the following:
 
 Bias Options: Reader 5 is unbiased, readers 1 & 2 have the same constant bias, 
 reader 6 has a separate constant bias while the bias of readers 3 & 4 is the 
-same and follows a Michaelis-Menten relationship. In the specifications file 
+same and follows a normalized exponential curve. In the specifications file
 the first list relates to the constant bias of readers 1 & 2, the next three 
 lines readers 3 & 4, while the final line specifies the constant bias of reader
 6. Reader 5 is assumed to be unbiased and therefore doesn't require parameters
@@ -721,7 +732,7 @@ to be specified.
 
 Sigma Options: Readers 1 & 2 assume the same linear relationship (constant CV),
 while readers 5 & 6 have a separate linear relationship. Readers 3 & 4 assume
-ageing uncertainty follows a Michaelis-Menten relationship. The parameters are
+ageing uncertainty follows a normalized exponential curve. The parameters are
 specified in the same manner as for the bias option (above).
 
 The code below can be used to fit the Sablefish ageing error model. We don't 

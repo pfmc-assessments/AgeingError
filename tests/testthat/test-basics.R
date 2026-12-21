@@ -197,6 +197,12 @@ test_that("Can run ProcessResults()", {
   )
   testthat::expect_equal(Output$ErrorAndBiasArray["CV", "Age 9", "Reader 1"], 0.4333151, tolerance = 0.0001)
   testthat::expect_true(file.exists(file.path(temp_dir, "WHS2.rpt")))
+  report_lines <- readLines(file.path(temp_dir, "WHS2.rpt"))
+  testthat::expect_true(all(c(
+    "#   2: Normalized exponential [3 parameters]",
+    "#   2: SD normalized exponential [3 parameters]",
+    "#   3: CV normalized exponential [3 parameters]"
+  ) %in% report_lines))
   testthat::expect_true(file.exists(file.path(temp_dir, "WHS2-DataSet-1TrueVsReadsByReader.png")))
 })
 
