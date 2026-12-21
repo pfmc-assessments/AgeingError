@@ -38,6 +38,7 @@ Other contributors:
   \item James T. Thorson (\href{https://orcid.org/0000-0001-7415-1010}{ORCID}) [contributor, copyright holder]
   \item Ian J. Stewart [contributor]
   \item Melissa A. Haltuch (\href{https://orcid.org/0000-0003-2821-1267}{ORCID}) [contributor]
+  \item Kiva L. Oken (\href{https://orcid.org/0000-0002-5627-6837}{ORCID}) [contributor]
 }
 
 }
