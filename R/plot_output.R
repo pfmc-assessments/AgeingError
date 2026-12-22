@@ -78,7 +78,9 @@ plot_output <- function(Data,
   ) |> dplyr::as_tibble()
 
   # Estimated age-structure
-  AgeStruct <- cbind(0:MaxAge, t(Report$Aprob))
+  AgeStruct <- data.frame(exp_age = 0:MaxAge, prop = t(Report$Aprob)) |>
+    # add final row to get geom_step() to plot the plus group
+    dplyr::add_row(exp_age = MaxAge + 1, prop = dplyr::last(prop)) 
 
   # Reader CV, SD and Bias
   Temp <- matrix(0, nrow = 5 * Nages * Nreaders, ncol = 5)
@@ -179,7 +181,20 @@ plot_output <- function(Data,
 
   #  Plot estimated age structure
   if (2 %in% subplot) {
-    png(
+    p <- Data |>
+      as.data.frame() |>
+      dplyr::rename(count = V1) |>
+      dplyr::rename_with(~ ReaderNames, -count) |>
+      tidyr::pivot_longer(-count, names_to = 'reader', values_to = 'obs_age') |>
+      dplyr::group_by(obs_age) |>
+      dplyr::summarize(count = sum(count)) |>
+      dplyr::mutate(prop = count / sum(count)) |>
+      ggplot() +
+      geom_col(aes(x = obs_age + 0.5, y = prop),
+        fill = 'red', alpha = 0.3) +
+      geom_step(aes(x = exp_age, y = prop), data = AgeStruct) +
+      labs(x = 'Age', y = 'Prop', title = 'Estimated = Black, Observed = Red')
+    ggsave(
       file.path(
         SaveDir,
         paste0(
@@ -188,33 +203,14 @@ plot_output <- function(Data,
           IDataSet,
           "EstimatedVsObservedAgeStructure.png"
         )
-      ),
+      ), 
+      plot = p,
+      device = "png",
       width = 6,
       height = 6,
       units = "in",
-      res = 200
+      dpi = 200
     )
-    par(mar = c(3, 3, 2, 0), mgp = c(1.5, 0.25, 0), tck = -0.02, oma = c(
-      0,
-      0, 0, 0
-    ) + 0.1)
-    plot(
-      x = AgeStruct[, 1],
-      y = AgeStruct[, 2],
-      type = "s",
-      lwd = 2,
-      xlab = "Age",
-      ylab = "Prop",
-      main = "Estimated=Black, Observed=Red"
-    )
-    hist(
-      as.matrix(DataExpanded),
-      add = TRUE,
-      freq = FALSE,
-      breaks = seq(0, MaxAge, by = 1),
-      col = rgb(red = 1, green = 0, blue = 0, alpha = 0.3)
-    )
-    dev.off()
   } # end check for whether subplot was requested
 
   # Plot true age against different age reads
